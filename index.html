@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicolas Sereyjol-Garros</title>
+<meta name="description" content="Nicolas Sereyjol-Garros, PhD student at ENPC (IMAGINE) and valeo.ai, working on camera rig generalization for autonomous driving.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass-mono@5/index.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // set the theme before the first paint: stored choice, else the system setting
+  (() => {
+    let t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    const r = document.documentElement;
+    r.dataset.theme = t || r.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  })();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M2 9.5 12 4l10 5.5-10 5.5z"/><path d="M6 11.7V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.3"/><path d="M21 10v5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.2c0-1.6 1-2.8 2.4-2.8s2.1 1 2.1 2.8V17"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H5v5h4v1c0 2-1 3-3 4M19 7h-4v5h4v1c0 2-1 3-3 4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <!-- <a class="me" href="#top">N. Sereyjol-Garros</a> -->
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <button class="mode" type="button" aria-label="Switch between light and dark theme">
+      <svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="intro">
+    <img class="photo" src="assets/img/profile.jpg" alt="Portrait of Nicolas Sereyjol-Garros" width="176" height="176">
+    <div>
+      <h1>Nicolas Sereyjol-Garros</h1>
+      <p class="role">PhD student at <b>École des Ponts (ENPC)</b>, <a href="https://imagine.enpc.fr/">IMAGINE</a>, and <b><a href="https://valeoai.github.io/">valeo.ai</a></b>, Paris, France. I build perception models for autonomous driving that carry over from one camera rig to another.</p>
+      <ul class="links">
+        <li><a href="mailto:nicolas.sereyjol@gmail.com"><svg class="i"><use href="#i-mail"/></svg>Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=9Mr--hUAAAAJ"><svg class="i"><use href="#i-scholar"/></svg>Scholar</a></li>
+        <li><a href="https://github.com/nsereyjol"><svg class="i solid"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/sereyjol-garros-nicolas"><svg class="i"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="about" class="prose">
+    <div class="head"><h2>About</h2></div>
+    <p>I am a PhD student in the <a href="https://imagine.enpc.fr/">IMAGINE</a> team at École des Ponts (ENPC) and at <a href="https://valeoai.github.io/">valeo.ai</a>, Valeo's AI research lab in Paris, supervised by <a href="https://vincentlepetit.github.io/">Vincent Lepetit</a>, <a href="http://imagine.enpc.fr/~marletr/">Renaud Marlet</a>, <a href="https://aboulch.github.io/">Alexandre Boulch</a> and <a href="https://nerminsamet.github.io/">Nermin Samet</a>.</p>
+    <div class="themes">
+      <div class="theme now">
+        <span class="when">Now</span>
+        <h3>End-to-end driving </h3>
+        <p>Cameras of autonomous driving car varies in number placement, and intrinsic parameters. I train models to let them perceive consistenly their surrounding environment across various camera setups.</p>
+      </div>
+      <div class="theme">
+        <span class="when">Before</span>
+        <h3>Diffusion models for 3D data</h3>
+        <p>LiDAR scene generation with representation alignment, and arrangement of objects in indoor scenes. Related work on test-time conditioning of diffusion model.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="head"><h2>News</h2></div>
+    <!-- EDIT: newest first. Copy an <li> to add an item. -->
+    <ol class="news" reversed>
+      <li><time datetime="2026-12">Dec 2026</time><p>Presenting REPA-G at NeurIPS 2026.</p></li>
+      <li><time datetime="2026-12">Jun 2026</time><p>Presenting R3DPA at ICRA 2026.</p></li>
+    </ol>
+  </section>
+
+  <section id="publications">
+    <div class="head"><h2>Publications</h2></div>
+
+    <article class="pub v-review">
+      <div class="thumb" aria-hidden="true"><canvas id="rigs"></canvas><span class="cap" id="rigName">nuScenes · 6 cameras</span></div>
+      <div>
+        <span class="venue">Under review</span>
+        <h3><svg class="ring" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="ringGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".35" stop-color="#f0c040"/><stop offset=".75" stop-color="#c98a14"/><stop offset="1" stop-color="#7d520a"/></linearGradient><linearGradient id="ringIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a0c"/><stop offset="1" stop-color="#f6d062"/></linearGradient><radialGradient id="ringGlow"><stop offset=".5" stop-color="#ffb347" stop-opacity=".45"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="16" r="15.5" fill="url(#ringGlow)"/><path fill="url(#ringGold)" fill-rule="evenodd" stroke="#6e4808" stroke-width=".5" d="M16 4.5c6.6 0 11.5 4.6 11.5 10.8S22.6 27.5 16 27.5 4.5 21.5 4.5 15.3 9.4 4.5 16 4.5zm0 4.4c-4.2 0-7.2 2.6-7.2 5.9s3 6.1 7.2 6.1 7.2-2.8 7.2-6.1-3-5.9-7.2-5.9z"/><path fill="url(#ringIn)" d="M8.8 14.8c0-3.3 3-5.9 7.2-5.9s7.2 2.6 7.2 5.9c-1.4-1.9-4-3.1-7.2-3.1s-5.8 1.2-7.2 3.1z"/><path d="M7.2 19.5c1.8 3.2 5 5 8.8 5s7-1.8 8.8-5" fill="none" stroke="#ff4d0d" stroke-width="1" stroke-dasharray="1.6 1" stroke-linecap="round" opacity=".9"/><path d="M8 9.6c2-2 4.8-3.1 8-3.1" fill="none" stroke="#fffbe6" stroke-width="1.3" stroke-linecap="round" opacity=".95"/></svg>Lord of the Rigs: One Tokenizer to Drive Them All</h3>
+        <p class="authors"><b>Nicolas Sereyjol-Garros</b>, <a href="https://nerminsamet.github.io/">Nermin Samet</a>, <a href="https://aboulch.github.io/">Alexandre Boulch</a>, <a href="http://imagine.enpc.fr/~marletr/">Renaud Marlet</a>, <a href="https://vincentlepetit.github.io/">Vincent Lepetit</a></p>
+        <p class="tldr">LoRD is a scene tokenizer that encodes any camera rig into a fixed-size set of tokens. It works on canonical virtual cameras and is pretrained with geometry-aware targets and rig augmentation, so detection, BEV segmentation and planning transfer to rigs never seen in training.</p>
+        <!-- EDIT: when the paper is public, turn these spans into <a class="btn" href="..."> links. -->
+        <div class="acts">
+          <span class="btn soon"><svg class="i"><use href="#i-paper"/></svg>Paper soon</span>
+          <span class="btn soon"><svg class="i"><use href="#i-code"/></svg>Code soon</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="pub v-neurips">
+      <a class="thumb" href="https://valeoai.github.io/publications/repag" tabindex="-1" aria-hidden="true"><img src="assets/img/thumbs/repa-g.gif" alt="" width="964" height="774" loading="lazy"></a>
+      <div>
+        <span class="venue">NeurIPS 2026</span>
+        <h3><a href="https://arxiv.org/abs/2602.03753">REPA-G: Test-Time Conditioning with Representation-Aligned Visual Features</a></h3>
+        <p class="authors"><b>Nicolas Sereyjol-Garros</b>, <a href="https://ellingtonkirby.github.io/">Ellington Kirby</a>, Victor Letzelter, <a href="https://scholar.google.com/citations?user=n_C2h-QAAAAJ">Victor Besnier</a>, <a href="https://nerminsamet.github.io/">Nermin Samet</a></p>
+        <p class="tldr">REPA-G steers a representation-aligned diffusion model at inference time toward the features of a reference image, from single-patch textures to whole-image semantics, with no retraining.</p>
+        <div class="acts">
+          <a class="btn" href="https://arxiv.org/abs/2602.03753"><svg class="i"><use href="#i-paper"/></svg>Paper</a>
+          <a class="btn" href="https://github.com/valeoai/REPA-G"><svg class="i"><use href="#i-code"/></svg>Code</a>
+          <a class="btn" href="https://valeoai.github.io/REPA-G/"><svg class="i"><use href="#i-globe"/></svg>Project page</a>
+          <button class="btn" type="button" aria-expanded="false" aria-controls="bib-repag"><svg class="i"><use href="#i-quote"/></svg>BibTeX</button>
+        </div>
+        <div class="bib" id="bib-repag"><div><pre><button class="copy" type="button">Copy</button><code>@inproceedings{sereyjol2026repag,
+  title     = {{REPA-G}: Test-Time Conditioning with Representation-Aligned Visual Features},
+  author    = {Sereyjol-Garros, Nicolas and Kirby, Ellington and Letzelter, Victor and Besnier, Victor and Samet, Nermin},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</code></pre></div></div>
+      </div>
+    </article>
+
+    <article class="pub v-icra">
+      <a class="thumb" href="https://valeoai.github.io/publications/r3dpa" tabindex="-1" aria-hidden="true"><img src="assets/img/thumbs/r3dpa.webp" alt="" width="800" height="500" loading="lazy"></a>
+      <div>
+        <span class="venue">ICRA 2026</span>
+        <h3><a href="https://arxiv.org/abs/2601.07692">R3DPA: Leveraging 3D Representation Alignment and RGB Pretrained Priors for LiDAR Scene Generation</a></h3>
+        <p class="authors"><b>Nicolas Sereyjol-Garros</b>, <a href="https://ellingtonkirby.github.io/">Ellington Kirby</a>, <a href="https://scholar.google.com/citations?user=n_C2h-QAAAAJ">Victor Besnier</a>, <a href="https://nerminsamet.github.io/">Nermin Samet</a></p>
+        <p class="tldr">R3DPA transfers an image-pretrained generative model to LiDAR range images and aligns it with self-supervised 3D features, reaching state of the art on KITTI-360.</p>
+        <div class="acts">
+          <a class="btn" href="https://arxiv.org/abs/2601.07692"><svg class="i"><use href="#i-paper"/></svg>Paper</a>
+          <a class="btn" href="https://github.com/valeoai/R3DPA"><svg class="i"><use href="#i-code"/></svg>Code</a>
+          <a class="btn" href="https://valeoai.github.io/publications/r3dpa"><svg class="i"><use href="#i-globe"/></svg>Project page</a>
+          <button class="btn" type="button" aria-expanded="false" aria-controls="bib-r3dpa"><svg class="i"><use href="#i-quote"/></svg>BibTeX</button>
+        </div>
+        <div class="bib" id="bib-r3dpa"><div><pre><button class="copy" type="button">Copy</button><code>@inproceedings{sereyjol2026r3dpa,
+      title={{R3DPA}: Leveraging 3D Representation Alignment and RGB Pretrained Priors for {LiDAR} Scene Generation}, 
+      author={Nicolas Sereyjol-Garros and Ellington Kirby and Victor Besnier and Nermin Samet},
+      year={2026},
+      booktitle={ICRA},
+}</code></pre></div></div>
+      </div>
+    </article>
+
+    <article class="pub v-neurips" id="debara">
+      <a class="thumb cover" href="https://arxiv.org/abs/2409.18336" tabindex="-1" aria-hidden="true"><img src="assets/img/thumbs/debara.webp" alt="" width="800" height="500" loading="lazy"></a>
+      <div>
+        <span class="venue">NeurIPS 2024</span>
+        <h3><a href="https://arxiv.org/abs/2409.18336">DeBaRA: Denoising-Based 3D Room Arrangement Generation</a></h3>
+        <p class="authors"><a href="https://leopoldmaillard.github.io/">Léopold Maillard</a>, <b>Nicolas Sereyjol-Garros</b>, <a href="https://scholar.google.com/citations?user=xyMLqX4AAAAJ">Tom Durand</a>, <a href="https://www.lix.polytechnique.fr/~maks/">Maks Ovsjanikov</a></p>
+        <p class="tldr">A lightweight score-based model that places and sizes furniture inside a room's bounds. One trained model handles scene synthesis, completion and re-arrangement.</p>
+        <div class="acts">
+          <a class="btn" href="https://arxiv.org/abs/2409.18336"><svg class="i"><use href="#i-paper"/></svg>Paper</a>
+          <a class="btn" href="https://neurips.cc/virtual/2024/poster/93428"><svg class="i"><use href="#i-globe"/></svg>NeurIPS page</a>
+          <button class="btn" type="button" aria-expanded="false" aria-controls="bib-debara"><svg class="i"><use href="#i-quote"/></svg>BibTeX</button>
+        </div>
+        <div class="bib" id="bib-debara"><div><pre><button class="copy" type="button">Copy</button><code>@inproceedings{maillard2024debara,
+  title     = {{DeBaRA}: Denoising-Based 3D Room Arrangement Generation},
+  author    = {Maillard, L{\'e}opold and Sereyjol-Garros, Nicolas and Durand, Tom and Ovsjanikov, Maks},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {37},
+  pages     = {109202--109232},
+  year      = {2024}
+}</code></pre></div></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <div class="head"><h2>Experience</h2></div>
+    <div class="cv">
+      <div>
+        <h3 class="cv-h">Research</h3>
+        <ol class="cv-list">
+          <li class="now">
+            <div class="cv-top"><b>Pre-doctoral researcher, then PhD student</b><time>Oct 2025 – now</time></div>
+            <p class="org"><a href="https://valeoai.github.io/">valeo.ai</a>, Valeo · Paris</p>
+            <p>Six months as a pre-doctoral researcher, then a PhD in the valeo.ai team on camera rig generalization for driving.</p>
+          </li>
+          <li>
+            <div class="cv-top"><b>Research intern</b><time>Apr – Sep 2025</time></div>
+            <p class="org">Valeo · Paris</p>
+            <p>Generative models for LiDAR scene synthesis that build on 2D foundation models. This work became <a href="#publications">R3DPA</a>.</p>
+          </li>
+          <li>
+            <div class="cv-top"><b>Research intern</b><time>Mar – Aug 2024</time></div>
+            <p class="org">Siemens Digital Industries Software · Munich</p>
+            <p>Generation of 3D objects from sketches with diffusion models, with simulation as the end use.</p>
+          </li>
+          <li>
+            <div class="cv-top"><b>Research intern</b><time>Jun – Dec 2023</time></div>
+            <p class="org">Dassault Systèmes · Vélizy-Villacoublay</p>
+            <p>Diffusion models for assisted 3D scene creation and room re-arrangement, which led to <a href="#debara">DeBaRA</a> at NeurIPS 2024.</p>
+          </li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="cv-h">Education</h3>
+        <ol class="cv-list">
+          <li class="now">
+            <div class="cv-top"><b>PhD, machine learning and computer vision</b><time>2026 – 2029</time></div>
+            <p class="org">École Nationale des Ponts et Chaussées, IMAGINE</p>
+          </li>
+          <li>
+            <div class="cv-top"><b>Master MVA</b><time>2024 – 2025</time></div>
+            <p class="org">ENS Paris-Saclay</p>
+            <p>Mathematics, vision and learning.</p>
+          </li>
+          <li>
+            <div class="cv-top"><b>Engineering degree</b><time>2021 – 2025</time></div>
+            <p class="org">École Nationale des Ponts et Chaussées</p>
+            <p>Applied mathematics and computer science.</p>
+          </li>
+          <li>
+            <div class="cv-top"><b>Classes préparatoires</b><time>2019 – 2021</time></div>
+            <p class="org">Collège Stanislas · Paris</p>
+            <p>Math and Physics.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nicolas Sereyjol-Garros, Paris</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
