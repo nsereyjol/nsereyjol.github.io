@@ -103,8 +103,9 @@ svg.i.solid { fill: currentColor; stroke: none; }
 .intro .role { margin: 12px 0 0; color: var(--ink-2); font-size: 16.5px; line-height: 1.5; }
 .intro .role b { font-weight: 650; color: var(--ink); }
 .photo {
-  width: 176px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
-  justify-self: start;
+  /* explicit width and height: some mobile browsers ignore aspect-ratio on a grid item */
+  width: 176px; height: 176px; aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  justify-self: start; align-self: center;
   background: var(--rule);
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--accent);
 }
@@ -237,7 +238,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .bar nav { display: none; }
   .bar .mode { margin-left: auto; }
   .intro { grid-template-columns: 1fr; gap: 18px; padding-top: 28px; }
-  .photo { width: 112px; order: -1; }
+  .photo { width: 112px; height: 112px; order: -1; }
   .themes, .cv { grid-template-columns: 1fr; }
   .pub { grid-template-columns: 1fr; gap: 12px; }
   .thumb { max-width: 440px; }
