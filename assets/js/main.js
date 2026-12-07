@@ -116,10 +116,11 @@
     let shown = -1;
     function draw(now) {
       const period = HOLD + FADE;
-      const tt = reduce ? 0 : now - start;
+      // rAF stamps the frame start, which can precede `start`: clamp, or the index goes negative
+      const tt = Math.max(0, now - start);
       const k = (Math.floor(tt / period) + offset) % RIGS.length;
       const into = tt % period;
-      const f = into > HOLD ? ease((into - HOLD) / FADE) : 0;
+      const f = !reduce && into > HOLD ? ease((into - HOLD) / FADE) : 0;   // reduced motion: cut, no fade
       const a = RIGS[k], b = RIGS[(k + 1) % RIGS.length];
       ctx.fillStyle = colors.bg; ctx.fillRect(0, 0, W, H);
       const dims = [a[1][0] + (b[1][0] - a[1][0]) * f, a[1][1] + (b[1][1] - a[1][1]) * f];
@@ -133,14 +134,18 @@
       }
     }
 
-    function loop(now) { draw(now); raf = visible && !document.hidden && !reduce ? requestAnimationFrame(loop) : 0; }
-    function wake() { if (!raf && visible && !document.hidden && !reduce) raf = requestAnimationFrame(loop); }
+    // reduced motion: redraw once per rig on a timer instead of every frame
+    const next = (now) => reduce
+      ? setTimeout(() => loop(performance.now()), HOLD + FADE - (Math.max(0, now - start) % (HOLD + FADE)) + 20)
+      : requestAnimationFrame(loop);
+    function loop(now) { draw(now); raf = visible && !document.hidden ? next(now) : 0; }
+    function wake() { if (!raf && visible && !document.hidden) raf = next(performance.now()); }
 
     size(); draw(performance.now()); wake();
     new ResizeObserver(() => { size(); draw(performance.now()); }).observe(canvas);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; wake(); }).observe(canvas);
     document.addEventListener("visibilitychange", wake);
-    // with reduced motion the rigs advance on click instead of on their own
+    // with reduced motion a click also skips to the next rig
     canvas.parentElement.addEventListener("click", () => { if (reduce) { offset++; draw(performance.now()); } });
   }
 })();
